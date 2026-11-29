@@ -69,7 +69,9 @@ export const projects: Project[] = [
       "Developed as my final-year B.Tech. project, SignCall combines peer-to-peer video calling with in-browser machine learning for real-time sign language recognition.",
     technologies: [
       "TypeScript",
+      "Python",
       "WebRTC",
+      "PyTorch",
       "ONNX Runtime",
       "MediaPipe",
       "Web Workers",
@@ -79,7 +81,7 @@ export const projects: Project[] = [
     ],
     details: [
       "WebRTC handles peer-to-peer video streaming and data channels, with a Socket.IO signaling server for establishing connections.",
-      "MediaPipe extracts hand landmarks, which are processed by a custom sign language recognition model exported to the ONNX format.",
+      "MediaPipe extracts hand landmarks, which are used as input features for a custom sign language recognition model developed in PyTorch and exported to ONNX.",
       "Model inference runs locally in the browser using ONNX Runtime Web inside a Web Worker, keeping inference off the main UI thread.",
     ],
     repository: "https://github.com/sid-sg/SignCall",
