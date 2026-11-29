@@ -1,0 +1,53 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+import { projects } from "@/data/projects";
+---
+
+<Layout
+  title={`Projects | ${config.site.title}`}
+  description="Orqi, a secure file transfer application, and SudokuX. Implementation notes and source code by Siddharth Sengupta."
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Projects" searchable>
+    <div class="divide-y">
+      {
+        projects.map(project => (
+          <article id={project.id} class="py-6">
+            <h2 class="text-xl font-semibold">{project.name}</h2>
+            {project.status && (
+              <p class="text-muted-foreground mt-1 text-sm">{project.status}</p>
+            )}
+            <div class="app-prose">
+              <p>{project.description}</p>
+              <ul>
+                {project.details.map(detail => (
+                  <li>{detail}</li>
+                ))}
+              </ul>
+              {project.future && <p>{project.future}</p>}
+              <p class="text-sm">{project.technologies.join(" · ")}</p>
+              <a
+                href={project.repository}
+                aria-label={`${project.name} on GitHub`}
+              >
+                GitHub repository
+              </a>
+              {project.website && (
+                <a class="ms-4" href={project.website}>
+                  Website
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Main>
+  <Footer />
+</Layout>

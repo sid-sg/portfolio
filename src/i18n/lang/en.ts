@@ -3,7 +3,7 @@ import type { UIStrings } from "../types";
 export default {
   nav: {
     home: "Home",
-    posts: "Posts",
+    posts: "Blogs",
     tags: "Tags",
     about: "About",
     archives: "Archives",
@@ -45,14 +45,14 @@ export default {
     tagsTitle: "Tags",
     tagsDesc: "All the tags used in posts.",
 
-    postsTitle: "Posts",
+    postsTitle: "Blogs",
     postsDesc: "All the articles I've posted.",
 
     archivesTitle: "Archives",
     archivesDesc: "All the articles I've archived.",
 
     searchTitle: "Search",
-    searchDesc: "Search any article ...",
+    searchDesc: "Search this site.",
   },
   a11y: {
     skipToContent: "Skip to content",

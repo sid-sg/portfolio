@@ -1,0 +1,30 @@
+---
+title: About me
+description: About Siddharth Sengupta, a software engineer in Bengaluru exploring systems software and programming language implementation.
+---
+
+import config from "@/config";
+import { orqi } from "@/data/projects";
+
+export const letterboxd = config.socials.find(link => link.name === "letterboxd");
+
+I'm a software engineer based in Bengaluru. I graduated with a B.Tech. in Computer Science and Engineering from KIIT University in 2026 and currently work at Accenture in data engineering.
+
+I started out with web dev, working on both the frontend and the backend. 
+Over time, I became more curious about the systems underneath, which led me to explore systems programming through network programming and programming language development.
+
+## What I’m exploring
+
+I’m building <a href={orqi.repository}>Orqi</a>, an experimental programming language. It initially started as my own implementation of <a href={"https://github.com/munificent/craftinginterpreters/tree/master/java/com/craftinginterpreters/lox"}>jlox</a> from <a href={"https://craftinginterpreters.com/a-tree-walk-interpreter.html"}> Crafting Interpreter</a> in C++ instead of java. I gradually extended the original implementation to support static typing, semantic analysis and type checking, local type inference, Rust-like expression-oriented control flow, and structs.
+
+Some of the things I'd like to explore next are bytecode VMs, LLVM, garbage collection algorithms, compiler-inferred region-based memory management, and C interoperability.
+
+## Professional experience
+
+**Accenture · Advanced App Engineering Analyst** (July 2026–present). I work on data engineering with Databricks, PySpark, Python and SQL.
+
+**NEEPCO · Summer Intern** (May–July 2025). I built an employee training management system for HRs with Next.js, Node.js and PostgreSQL. It used role-based access control and processed background jobs and email notifications with Redis and BullMQ.
+
+## Outside programming
+
+I enjoy watching films ({letterboxd && <> You can find me on <a href={letterboxd.url}>Letterboxd</a></>}), and playing video games.

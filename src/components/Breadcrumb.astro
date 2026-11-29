@@ -25,7 +25,8 @@ const decodeSegment = (value: string) => {
 };
 
 const navLabels: Record<string, string> = {
-  posts: t.nav.posts,
+  blogs: t.nav.posts,
+  projects: "Projects",
   tags: t.nav.tags,
   about: t.nav.about,
   archives: t.nav.archives,
@@ -34,7 +35,7 @@ const navLabels: Record<string, string> = {
 
 // if breadcrumb is Home > Posts > [page] <etc>
 // replace Posts with localized "Posts (page number)"
-if (breadcrumbList[0] === "posts") {
+if (breadcrumbList[0] === "blogs" && breadcrumbList[1]) {
   breadcrumbList.splice(
     0,
     2,

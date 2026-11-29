@@ -15,3 +15,7 @@
 
 # Ignore MDX files
 *.mdx
+
+# Build-generated search index
+/public/pagefind/
+!/astro-paper.config.ts

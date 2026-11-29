@@ -1,7 +1,9 @@
-// Cross-platform stand-in for the previous `cp -r dist/pagefind public/`
-// build step: cmd.exe, the shell npm/pnpm runs scripts with on Windows,
-// has no `cp`, so the full build used to fail there. Keeping the index in
-// public/ lets `astro dev` and subsequent builds serve it.
-import { cpSync } from "node:fs";
+import { cpSync, rmSync } from "node:fs";
 
-cpSync("dist/pagefind", "public/pagefind", { recursive: true, force: true });
+// Astro copies public/ into dist/. Discard the previous dev search index
+// before building so deleted articles cannot survive as stale fragments.
+if (process.argv.includes("--clean")) {
+  rmSync("public/pagefind", { recursive: true, force: true });
+} else {
+  cpSync("dist/pagefind", "public/pagefind", { recursive: true });
+}
